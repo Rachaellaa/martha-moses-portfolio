@@ -1,0 +1,28 @@
+
+name: Keep Supabase Active
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Query portfolio projects
+        shell: bash
+        run: |
+          curl --fail --show-error --silent \
+            --retry 2 \
+            --max-time 30 \
+            "https://martha-moses-portfolio-api-three.vercel.app/api/projects/" \
+            -o /dev/null
+
+      - name: Confirm success
+        run: echo "Portfolio database query completed."
