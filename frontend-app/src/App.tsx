@@ -111,7 +111,7 @@ const [contactError, setContactError] = useState('')
   const bio =
     profile?.short_bio ||
     'I build reliable data pipelines, scalable data platforms, and intelligent data solutions that transform complex information into meaningful business outcomes.'
-  const location = profile?.location || 'Lagos, Nigeria'
+  const location = profile?.location || 'Benue, Nigeria'
   const github =
     profile?.github_url || 'https://github.com/Rachaellaa'
   const linkedin =
